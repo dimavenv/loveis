@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff6ef;
+  --color-blush: #ffe3ec;
+  --color-petal: #ffc2d4;
+  --color-bubble: #ff8fab;
+  --color-cherry: #f2295b;
+  --color-berry: #c9184a;
+  --color-ink: #4a2338;
+  --color-mist: #a68c9c;
+  --color-mint: #b8e6d3;
+  --color-butter: #ffe9a8;
+  --color-sky: #bfe4ff;
+
+  --font-hand: var(--font-pacifico), "Comic Sans MS", cursive;
+  --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+
+  --shadow-sticker: 0 10px 30px -12px rgba(201, 24, 74, 0.35);
+  --shadow-pop: 0 18px 45px -15px rgba(201, 24, 74, 0.5);
+}
+
+:root {
+  --paper: #fff6ef;
+  --paper-2: #ffe3ec;
+  --ink: #4a2338;
+  --ink-soft: #8a5c72;
+  --line: #ffc2d4;
+  --card: #ffffff;
+  --accent: #f2295b;
+  --ghost: rgba(255, 255, 255, 0.55);
+  --track: #ffe3ec;
+  --success: #1d8a63;
+  --success-surface: #eaf7f1;
+  --success-ink: #14563e;
+  --danger-surface: #ffe0e6;
+  --danger-ink: #c9184a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #2a1220;
+    --paper-2: #3d1b2e;
+    --ink: #ffe9f0;
+    --ink-soft: #d9a8bd;
+    --line: #6b2e48;
+    --card: #3a1a2b;
+    --accent: #ff6b95;
+    --ghost: rgba(255, 255, 255, 0.08);
+    --track: #532239;
+    --success: #4fc79b;
+    --success-surface: #1c3f34;
+    --success-ink: #9fe6c8;
+    --danger-surface: #55212f;
+    --danger-ink: #ffb3c4;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #2a1220;
+  --paper-2: #3d1b2e;
+  --ink: #ffe9f0;
+  --ink-soft: #d9a8bd;
+  --line: #6b2e48;
+  --card: #3a1a2b;
+  --accent: #ff6b95;
+  --ghost: rgba(255, 255, 255, 0.08);
+  --track: #532239;
+  --success: #4fc79b;
+  --success-surface: #1c3f34;
+  --success-ink: #9fe6c8;
+  --danger-surface: #55212f;
+  --danger-ink: #ffb3c4;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% -5%, var(--paper-2) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 90% 5%, var(--paper-2) 0%, transparent 55%),
+    var(--paper);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ── Плавающие сердечки на фоне ───────────────────────────── */
+
+.hearts-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart-float {
+  position: absolute;
+  bottom: -10%;
+  color: var(--line);
+  opacity: 0;
+  animation: float-up linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-50vh) rotate(180deg) scale(1);
+  }
+  90% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* ── Пульс сердца ─────────────────────────────────────────── */
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.18);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.14);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+/* ── Покачивание ──────────────────────────────────────────── */
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.animate-wiggle {
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+/* ── Бумажная текстура вкладыша ───────────────────────────── */
+
+.paper-grain {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* ── Прокрутка ────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+/* ── Уважение к настройкам движения ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hearts-layer {
+    display: none;
+  }
+}
